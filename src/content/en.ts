@@ -107,6 +107,11 @@ const careers: CareerEntry[] = [
           'Refactored the agent catalog API per platform — locale and department visibility rules (jsonb), a new platform table, separate admin APIs, and unchanged behavior until configured',
           'Built agent and platform management screens in the admin console, with a KB agent seed, a Chat/Agent top-level category migration, and a full impact review',
           'Unified model-config injection for KB factory sub-agents through a single RunConfigProvider, removing the risk of falling back to default OpenAI settings depending on the execution path',
+          'Handled stream-stop requests in a shared orchestrator context manager (StreamGuard), halting generation without per-plugin changes and persisting interrupted answers with a dedicated message status column',
+          'Evaluated department and locale rules once at login and carried the result as an allowed-agents claim in the access token, filtering both the chip-list API and Auto-mode KB selection by it to close the path where hidden KBs could still be searched through automatic selection',
+          'Built a tool that clones the dev database into local Docker and consolidated the growing agent-catalog migrations into pre-deploy schema and post-deploy data scripts',
+          'Designed an MCP integration for an external personalization service — a generic MCP management layer with connection info in the database, and profile data injected deterministically by the chat history builder instead of an LLM tool call',
+          'Defined an IMO re-indexing procedure that keeps OCR results in the database so re-chunking does not require running OCR again',
         ],
       },
       {
