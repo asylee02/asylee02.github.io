@@ -112,6 +112,13 @@ const careers: CareerEntry[] = [
           'Built a tool that clones the dev database into local Docker and consolidated the growing agent-catalog migrations into pre-deploy schema and post-deploy data scripts',
           'Designed an MCP integration for an external personalization service — a generic MCP management layer with connection info in the database, and profile data injected deterministically by the chat history builder instead of an LLM tool call',
           'Defined an IMO re-indexing procedure that keeps OCR results in the database so re-chunking does not require running OCR again',
+          'Built a generic MCP management layer — connection settings kept in the database, a per-auth-type credential provider interface ready for API key and OAuth servers, per-request lifecycle management for multiple MCP connections, and profile and current-time context injected as system messages that are never persisted',
+          'Made MCP tool progress render from the tool title sent by the backend, so connecting a new MCP server needs no frontend configuration change',
+          'Added a server-to-server API that exchanges a portal SSO token held by an external service for a service token, kept separate from the browser redirect flow, with the allowed aud list made configurable',
+          'Traced a production SSO login failure through an InvalidAudienceError in server logs to a mismatched receiver address (aud) setting and fixed it, and shortened the access token lifetime to 30 minutes after removing the external session re-check on refresh',
+          'Found why thousands of production users held the admin role — a historical bulk insert plus an ORM upsert whose update column list (preserve) omitted role, so the daily user snapshot never overwrote it',
+          'Reviewed three teammate backend PRs on a dedicated merge branch and merged them after resolving conflicts with the renamed factory and the database-driven department restriction',
+          'Wired the IMO indexing batch to the failed-item table so only failed documents are re-indexed after a full run',
         ],
       },
       {
