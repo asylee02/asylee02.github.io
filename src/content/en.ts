@@ -119,6 +119,8 @@ const careers: CareerEntry[] = [
           'Found why thousands of production users held the admin role — a historical bulk insert plus an ORM upsert whose update column list (preserve) omitted role, so the daily user snapshot never overwrote it',
           'Reviewed three teammate backend PRs on a dedicated merge branch and merged them after resolving conflicts with the renamed factory and the database-driven department restriction',
           'Wired the IMO indexing batch to the failed-item table so only failed documents are re-indexed after a full run',
+          'Audited the impact of upgrading to openai-agents 0.20 and MCP SDK 2.x, and mapped ModelRefusalError (a response blocked by the provider content filter) to content_filter in the shared SSE error-model factory so it follows the same path as a filtered prompt',
+          'Restored validation messages lost in 0.20 when an LLM passes invalid function-tool arguments, with a shared tool input guardrail wrapper that validates against the same pydantic model first and returns the rejection text to the LLM, rejecting an alternative that would log the arguments as errors',
         ],
       },
       {

@@ -67,6 +67,8 @@ export const careers: CareerEntry[] = [
           '운영 사용자 수천 명이 관리자 권한으로 남은 원인을 과거 일괄 적재 흔적과 ORM upsert의 갱신 컬럼(preserve) 누락으로 규명 — 매일 성공하던 사용자 스냅샷이 role을 덮어쓰지 못하던 구조',
           '동료 백엔드 PR 3건을 별도 머지 브랜치에서 통합 검토해, 바뀐 팩토리 이름과 DB 기준 부서 제한이 반영되지 않은 충돌을 최신 구조에 맞춰 병합',
           '실패 항목 보관 테이블과 IMO 색인 배치를 연동해 전체 색인 후 실패 건만 다시 색인하는 경로 구성',
+          'openai-agents 0.20 · MCP SDK 2.x 업그레이드 영향을 전수 조사하고, 응답이 provider 콘텐츠 필터에 걸릴 때 나는 ModelRefusalError를 SSE 에러 모델 공통 지점에서 content_filter로 변환해 질문 필터와 같은 경로로 처리',
+          '0.20에서 function tool 인자 검증 실패 시 pydantic 안내 문구가 LLM에 전달되지 않는 문제를 tool input guardrail 공통 래퍼로 보완 — 같은 모델로 먼저 검증해 거부 문구를 돌려주고, 인자를 에러 로그에 남기는 대안은 배제',
         ],
       },
       {
