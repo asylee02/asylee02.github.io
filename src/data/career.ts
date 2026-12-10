@@ -69,6 +69,8 @@ export const careers: CareerEntry[] = [
           '실패 항목 보관 테이블과 IMO 색인 배치를 연동해 전체 색인 후 실패 건만 다시 색인하는 경로 구성',
           'openai-agents 0.20 · MCP SDK 2.x 업그레이드 영향을 전수 조사하고, 응답이 provider 콘텐츠 필터에 걸릴 때 나는 ModelRefusalError를 SSE 에러 모델 공통 지점에서 content_filter로 변환해 질문 필터와 같은 경로로 처리',
           '0.20에서 function tool 인자 검증 실패 시 pydantic 안내 문구가 LLM에 전달되지 않는 문제를 tool input guardrail 공통 래퍼로 보완 — 같은 모델로 먼저 검증해 거부 문구를 돌려주고, 인자를 에러 로그에 남기는 대안은 배제',
+          'MCP 관리 테이블을 에이전트 카탈로그 기준으로 확장 — 한국어 · 영어 표시명 · 설명과 부서 · 언어 · 도메인별 노출 제한 컬럼을 추가해 관리 콘솔에서 MCP를 에이전트와 같은 방식으로 관리하도록 정리',
+          'MCP SDK 2.x 이관 전 openai-agents의 MCP 통합 계층을 코드 수준으로 분석해, 프로토콜 변경은 SDK가 흡수하지만 규격 캐시(ttlMs · cacheScope)와 클라이언트 식별 정보는 호환 계층에서 막혀 쓸 수 없다는 제약 확인',
         ],
       },
       {
