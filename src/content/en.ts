@@ -123,6 +123,8 @@ const careers: CareerEntry[] = [
           'Restored validation messages lost in 0.20 when an LLM passes invalid function-tool arguments, with a shared tool input guardrail wrapper that validates against the same pydantic model first and returns the rejection text to the LLM, rejecting an alternative that would log the arguments as errors',
           'Extended the MCP management table to match the agent catalog, adding Korean and English display names and descriptions plus department, locale and domain restriction columns so admins manage MCP servers in the admin console the same way as agents',
           'Analyzed the openai-agents MCP integration at the code level before the MCP SDK 2.x migration, confirming that the SDK absorbs protocol changes while its compatibility layer blocks the spec-level cache (ttlMs, cacheScope) and client identification',
+          'Simplified MCP access scope — dropped platform, department and locale restrictions in favor of a single in-code corporate-account domain check that keeps external users out, connecting only the MCP ids chosen by the frontend and reporting unusable ids through an SSE notice',
+          'Moved MCP connection handling into shared orchestrator logic — removed the per-plugin MCP support flag and MCP-specific prompt rules so adding a new MCP server requires no code change',
         ],
       },
       {
