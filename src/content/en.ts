@@ -125,6 +125,8 @@ const careers: CareerEntry[] = [
           'Analyzed the openai-agents MCP integration at the code level before the MCP SDK 2.x migration, confirming that the SDK absorbs protocol changes while its compatibility layer blocks the spec-level cache (ttlMs, cacheScope) and client identification',
           'Simplified MCP access scope — dropped platform, department and locale restrictions in favor of a single in-code corporate-account domain check that keeps external users out, connecting only the MCP ids chosen by the frontend and reporting unusable ids through an SSE notice',
           'Moved MCP connection handling into shared orchestrator logic — removed the per-plugin MCP support flag and MCP-specific prompt rules so adding a new MCP server requires no code change',
+          'Unified the personalization-profile injection rule on the current turn\'s MCP connection bundle — removed a separate database lookup so the profile is injected only on turns where the LLM can actually use that MCP server\'s tools',
+          'Built the backend API for an MCP Market where users subscribe to and unsubscribe from admin-approved MCP servers — listing approved servers with subscription status, separating subscription (market) from per-chat selection so only chosen servers connect, merging overlapping MCP response models, and writing a frontend integration guide',
         ],
       },
       {
