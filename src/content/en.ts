@@ -127,6 +127,8 @@ const careers: CareerEntry[] = [
           'Moved MCP connection handling into shared orchestrator logic — removed the per-plugin MCP support flag and MCP-specific prompt rules so adding a new MCP server requires no code change',
           'Unified the personalization-profile injection rule on the current turn\'s MCP connection bundle — removed a separate database lookup so the profile is injected only on turns where the LLM can actually use that MCP server\'s tools',
           'Built the backend API for an MCP Market where users subscribe to and unsubscribe from admin-approved MCP servers — listing approved servers with subscription status, separating subscription (market) from per-chat selection so only chosen servers connect, merging overlapping MCP response models, and writing a frontend integration guide',
+          'Built the admin MCP management API and admin console screens — connecting to each MCP server to check reachability and list its tools, and pinning disconnected servers to the top of the list so admins see them first',
+          'Switched MCP exposure from per-user subscriptions to an audience setting — one column decides whether an in-house MCP server is shown to internal users, external users, or both, with chat auto-attach (chat_enabled) kept separate, which removed the per-user subscription table and turned the market into a place where external users read descriptions and tools and request access',
         ],
       },
       {
