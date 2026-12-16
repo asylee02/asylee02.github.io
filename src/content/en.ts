@@ -129,6 +129,7 @@ const careers: CareerEntry[] = [
           'Built the backend API for an MCP Market where users subscribe to and unsubscribe from admin-approved MCP servers — listing approved servers with subscription status, separating subscription (market) from per-chat selection so only chosen servers connect, merging overlapping MCP response models, and writing a frontend integration guide',
           'Built the admin MCP management API and admin console screens — connecting to each MCP server to check reachability and list its tools, and pinning disconnected servers to the top of the list so admins see them first',
           'Switched MCP exposure from per-user subscriptions to an audience setting — one column decides whether an in-house MCP server is shown to internal users, external users, or both, with chat auto-attach (chat_enabled) kept separate, which removed the per-user subscription table and turned the market into a place where external users read descriptions and tools and request access',
+          'Reviewed seven backend PRs from client developers for impact on core code and set the merge order by dependency — aligned a new research-support plugin with the shared MCP connection and tool-argument validation structure and renumbered its migration before merging, and consolidated overlapping business-document search PRs into one after comparison',
         ],
       },
       {
