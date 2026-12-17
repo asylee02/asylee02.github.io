@@ -5,9 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "gen:seo": "node scripts/gen-sitemap.mjs",
-    "prebuild": "node scripts/gen-sitemap.mjs",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr",
     "postbuild": "node scripts/post-build.mjs",
     "test": "vitest run",
     "preview": "vite preview",

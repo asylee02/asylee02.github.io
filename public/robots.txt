@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://asylee02.github.io/sitemap.xml

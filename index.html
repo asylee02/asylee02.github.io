@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- title/description/canonical/hreflang/OG(페이지별)는 React가 페이지마다 단독 주입합니다.
-         정적으로는 언어 무관한 공통 항목만 둡니다. -->
+    <!-- title/description/canonical/hreflang/OG(페이지별)는 빌드 때 경로별 정적 HTML에 들어가고
+         (scripts/post-build.mjs), 브라우저에서는 React가 다시 넣습니다. -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Sangyeon Lee" />
