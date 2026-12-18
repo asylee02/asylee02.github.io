@@ -132,6 +132,7 @@ const careers: CareerEntry[] = [
           'Reviewed seven backend PRs from client developers for impact on core code and set the merge order by dependency — aligned a new research-support plugin with the shared MCP connection and tool-argument validation structure and renumbered its migration before merging, and consolidated overlapping business-document search PRs into one after comparison',
           'Added a refresh-token path for evaluation-only accounts and made the evaluation client refresh on 401, sending users to login only when refresh fails, so long evaluation runs no longer break on token expiry — keeping issuance (server) and usage (client) changes in separate work items',
           'Split Playwright E2E into always-on baseline checks and per-release-note checks, applied them to three staging sites with per-site sessions running in parallel, and caught a missing ship-type entry in the ship-type list API during release verification',
+          'Migrated the v1 AI Playground to v2 by reusing the existing domain plugins (GHG, HR, GA) instead of a dedicated playground plugin — domain separation rides on the plugin category, and new PSC and E-Ship retriever plugins were added to the v2 spec, with an API spec so the frontend calls each plugin from its own per-menu chat window',
         ],
       },
       {
