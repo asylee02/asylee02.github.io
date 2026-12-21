@@ -133,6 +133,8 @@ const careers: CareerEntry[] = [
           'Added a refresh-token path for evaluation-only accounts and made the evaluation client refresh on 401, sending users to login only when refresh fails, so long evaluation runs no longer break on token expiry — keeping issuance (server) and usage (client) changes in separate work items',
           'Split Playwright E2E into always-on baseline checks and per-release-note checks, applied them to three staging sites with per-site sessions running in parallel, and caught a missing ship-type entry in the ship-type list API during release verification',
           'Migrated the v1 AI Playground to v2 by reusing the existing domain plugins (GHG, HR, GA) instead of a dedicated playground plugin — domain separation rides on the plugin category, and new PSC and E-Ship retriever plugins were added to the v2 spec, with an API spec so the frontend calls each plugin from its own per-menu chat window',
+          'Switched agent department permissions from department-name string matching to department IDs — added an ID column alongside the existing name column so the migration can safely run before the code deploy, and rejected abolished departments at save time',
+          'Built MCP server health monitoring — background periodic checks stored in a history table, with a per-server 12-hour summary and history view in the admin console laid out as a table rather than cards to scale with more servers',
         ],
       },
       {
