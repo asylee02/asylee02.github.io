@@ -1,4 +1,4 @@
-import type { CareerEntry, Project, SkillGroup } from '@/types';
+import type { CareerEntry, CaseStudy, Project, SkillGroup } from '@/types';
 import type { EducationEntry } from '@/data/education';
 
 export type Lang = 'ko' | 'en';
@@ -42,12 +42,14 @@ export interface Ui {
     photoAlt: string;
   };
   sections: {
+    cases: { eyebrow: string; title: string };
     career: { eyebrow: string; title: string };
     projects: { eyebrow: string; title: string; description: string };
     skills: { eyebrow: string; title: string; description: string };
     education: { eyebrow: string; title: string };
     contact: { eyebrow: string; title: string; description: string };
   };
+  cases: { problem: string; solution: string; learned: string };
   career: {
     current: string;
     reflection: string;
@@ -74,6 +76,7 @@ export interface Ui {
 export interface Content {
   profile: Profile;
   navItems: NavItem[];
+  cases: CaseStudy[];
   careers: CareerEntry[];
   educations: EducationEntry[];
   skillGroups: SkillGroup[];

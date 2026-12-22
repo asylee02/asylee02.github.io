@@ -29,18 +29,18 @@ export interface CareerEntry {
   reflection?: string;
 }
 
-/**
- * 자동 생성 레이어. portfolio-resume-sync 태스크가 career.auto.ts / en.auto.ts 를
- * 통째로 덮어쓴다. 사람이 관리하는 CareerEntry 와 물리적으로 분리해 문장 변질을 막는다.
- * org 만으로는 (주) 마젤원이 두 번 등장해 식별되지 않으므로 period 를 키에 포함한다.
- */
-export interface CareerAutoEntry {
-  org: string;
-  period: string;
-  project: string;
-  highlights: string[];
-  /** ISO week. 예: 2026-W37 */
-  updatedAt: string;
+/** 대표 작업 한 건. 개발한 것 → 문제 → 해결 → 얻은 것 순서로 보여준다. */
+export interface CaseStudy {
+  id: string;
+  title: string;
+  /** 소속 프로젝트와 주요 기술 */
+  context: string;
+  built: string;
+  problem: string;
+  solution: string;
+  learned: string;
+  /** 상세 페이지가 있는 경우 /projects/:slug 로 연결 */
+  detailSlug?: string;
 }
 
 export interface ProjectScreenshot {

@@ -1,5 +1,6 @@
 import Seo from '@/components/common/Seo';
 import Hero from '@/components/home/Hero';
+import CasesSection from '@/components/home/CasesSection';
 import CareerSection from '@/components/home/CareerSection';
 import ProjectsSection from '@/components/home/ProjectsSection';
 import SkillsSection from '@/components/home/SkillsSection';
@@ -37,6 +38,7 @@ const Home = () => {
         jsonLd={jsonLd}
       />
       <Hero />
+      <CasesSection />
       <CareerSection />
       <ProjectsSection />
       <SkillsSection />

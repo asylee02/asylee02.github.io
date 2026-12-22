@@ -54,11 +54,11 @@ src/
 │   ├── home/       # 메인 섹션 (Hero/Career/Projects/Skills/Education/Contact)
 │   └── layout/     # Nav(언어 토글·스크롤 스파이), Footer
 ├── config/         # site.ts (SITE_URL 등)
-├── content/        # index.ts(언어 번들 선택) · en.ts · en.auto.ts(자동 생성)
-├── data/           # 한국어 콘텐츠 + ui.ts + career.auto.ts(자동 생성)
+├── content/        # index.ts(언어 번들 선택) · en.ts · en.cases.ts(대표 작업 영어판)
+├── data/           # 한국어 콘텐츠 + ui.ts + cases.ts(대표 작업 3~5개)
 ├── i18n.ts         # 언어 판별 · 경로 헬퍼 · useLang
 ├── layouts/        # BasicLayout
-├── lib/            # cn.ts + mergeCareer.ts(사람 레이어 + 자동 레이어 병합)
+├── lib/            # cn.ts
 ├── pages/          # Home, ProjectDetail
 ├── types/          # 공통 타입 · content.ts
 └── router.tsx      # 라우팅 (ko: / · en: /en)

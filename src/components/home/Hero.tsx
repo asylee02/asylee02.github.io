@@ -20,7 +20,7 @@ const Hero = () => {
               {profile.headline}
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <PillButton to={localePath(lang, '/#projects')} variant="primary">
+              <PillButton to={localePath(lang, '/#work')} variant="primary">
                 {ui.hero.primaryCta}
               </PillButton>
               <PillButton to={localePath(lang, '/#contact')} variant="secondary">

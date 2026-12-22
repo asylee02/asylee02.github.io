@@ -1,5 +1,6 @@
 import profileImg from '@/assets/profile.jpg';
 import { projects as koProjects } from '@/data/projects';
+import { enCases } from '@/content/en.cases';
 
 import type { CareerEntry, Project, SkillGroup } from '@/types';
 import type { EducationEntry } from '@/data/education';
@@ -45,6 +46,7 @@ const profile: Profile = {
 
 const navItems: NavItem[] = [
   { label: 'About', hash: '#intro' },
+  { label: 'Work', hash: '#work' },
   { label: 'Career', hash: '#career' },
   { label: 'Projects', hash: '#projects' },
   { label: 'Skills', hash: '#skills' },
@@ -87,54 +89,9 @@ const careers: CareerEntry[] = [
         summary: 'An AI agent platform based on MCP · A2A',
         tech: ['TypeScript', 'React', 'MCP', 'A2A', 'FastAPI'],
         highlights: [
-          'Analyzed, designed, and built MCP (Model Context Protocol) and A2A (Agent-to-Agent) architecture',
-          'Applied an inter-agent collaboration structure to the service',
-          'Replaced sub-agent → root-agent evidence hand-off that broke on output limits for large list requests with an evidence store on the Agents SDK run context, passing only short reference IDs',
-          'Added an evidence table via a nullable, backward-compatible migration so the next turn can restore previously shown evidence within the last four turns',
-          'Traced missing finish_reason to the Agents SDK converting Chat Completions output into the Responses format; built a model interceptor, then rolled it back to avoid depending on SDK internals',
-          'Traced intermittent web-search misses to a three-step chain of LLM decisions (root agent, search agent, Bing grounding agent) and reduced it to a single decision point by forcing search in the lower steps',
-          'Diagnosed and fixed a regression where a revert commit revived a local text extractor that read HWP files as UTF-8 and failed the whole upload with HTTP 500; added a regression test',
-          'Split the GHG and GA agents into dedicated plugins with their own citation rules, keeping old and new conversations listed together via category compatibility',
-          'Investigated broken source links in legacy conversations and confirmed deleted citation rows using PostgreSQL statistics (pg_stat)',
-          'Built SSO with an external customer portal — signature, iss, aud, and expiry checks on a form-POST hand-off token, one-time jti records, a one-time authorization code exchange that keeps tokens out of URLs, and auto-provisioning of new external members',
-          'Redesigned the evidence store so the root agent loads evidence from the DB into the run context only when needed and sub-agents always consult it, removing re-searches on "continue" and numbered follow-up questions',
-          'Changed the evidence store from overwriting earlier excerpts when a document is re-read to accumulating excerpts per document, dropping excerpts fully contained in others',
-          'Extended the evidence store to single-KB plugins (HR, Sage, GHG, GPT Clone) by separating the standalone-answerer role from the researcher role under a parent agent',
-          'Built a super-agent plugin for a new external-customer service that lets users pick Convention, IMO, GHG, and Rule KB sub-agents together in one chat',
-          'Redesigned the document-level IMO index into a chunked index with vector fields and semantic reranking, and audited all 38,317 documents (616,762 pages) through the source API before full indexing to size the scope and cost',
-          'Traced vectorizer 401/403 errors through experiments with temporary indexes, and moved IMO from a custom chunker to the shared document-parsing pipeline',
-          'Integrated a client-built legal agent that bypassed shared modules as a standalone agent without touching core files, and restricted access by department',
-          'Refactored the agent catalog API per platform — locale and department visibility rules (jsonb), a new platform table, separate admin APIs, and unchanged behavior until configured',
-          'Built agent and platform management screens in the admin console, with a KB agent seed, a Chat/Agent top-level category migration, and a full impact review',
-          'Unified model-config injection for KB factory sub-agents through a single RunConfigProvider, removing the risk of falling back to default OpenAI settings depending on the execution path',
-          'Handled stream-stop requests in a shared orchestrator context manager (StreamGuard), halting generation without per-plugin changes and persisting interrupted answers with a dedicated message status column',
-          'Evaluated department and locale rules once at login and carried the result as an allowed-agents claim in the access token, filtering both the chip-list API and Auto-mode KB selection by it to close the path where hidden KBs could still be searched through automatic selection',
-          'Built a tool that clones the dev database into local Docker and consolidated the growing agent-catalog migrations into pre-deploy schema and post-deploy data scripts',
-          'Designed an MCP integration for an external personalization service — a generic MCP management layer with connection info in the database, and profile data injected deterministically by the chat history builder instead of an LLM tool call',
-          'Defined an IMO re-indexing procedure that keeps OCR results in the database so re-chunking does not require running OCR again',
-          'Built a generic MCP management layer — connection settings kept in the database, a per-auth-type credential provider interface ready for API key and OAuth servers, per-request lifecycle management for multiple MCP connections, and profile and current-time context injected as system messages that are never persisted',
-          'Made MCP tool progress render from the tool title sent by the backend, so connecting a new MCP server needs no frontend configuration change',
-          'Added a server-to-server API that exchanges a portal SSO token held by an external service for a service token, kept separate from the browser redirect flow, with the allowed aud list made configurable',
-          'Traced a production SSO login failure through an InvalidAudienceError in server logs to a mismatched receiver address (aud) setting and fixed it, and shortened the access token lifetime to 30 minutes after removing the external session re-check on refresh',
-          'Found why thousands of production users held the admin role — a historical bulk insert plus an ORM upsert whose update column list (preserve) omitted role, so the daily user snapshot never overwrote it',
-          'Reviewed three teammate backend PRs on a dedicated merge branch and merged them after resolving conflicts with the renamed factory and the database-driven department restriction',
-          'Wired the IMO indexing batch to the failed-item table so only failed documents are re-indexed after a full run',
-          'Audited the impact of upgrading to openai-agents 0.20 and MCP SDK 2.x, and mapped ModelRefusalError (a response blocked by the provider content filter) to content_filter in the shared SSE error-model factory so it follows the same path as a filtered prompt',
-          'Restored validation messages lost in 0.20 when an LLM passes invalid function-tool arguments, with a shared tool input guardrail wrapper that validates against the same pydantic model first and returns the rejection text to the LLM, rejecting an alternative that would log the arguments as errors',
-          'Extended the MCP management table to match the agent catalog, adding Korean and English display names and descriptions plus department, locale and domain restriction columns so admins manage MCP servers in the admin console the same way as agents',
-          'Analyzed the openai-agents MCP integration at the code level before the MCP SDK 2.x migration, confirming that the SDK absorbs protocol changes while its compatibility layer blocks the spec-level cache (ttlMs, cacheScope) and client identification',
-          'Simplified MCP access scope — dropped platform, department and locale restrictions in favor of a single in-code corporate-account domain check that keeps external users out, connecting only the MCP ids chosen by the frontend and reporting unusable ids through an SSE notice',
-          'Moved MCP connection handling into shared orchestrator logic — removed the per-plugin MCP support flag and MCP-specific prompt rules so adding a new MCP server requires no code change',
-          'Unified the personalization-profile injection rule on the current turn\'s MCP connection bundle — removed a separate database lookup so the profile is injected only on turns where the LLM can actually use that MCP server\'s tools',
-          'Built the backend API for an MCP Market where users subscribe to and unsubscribe from admin-approved MCP servers — listing approved servers with subscription status, separating subscription (market) from per-chat selection so only chosen servers connect, merging overlapping MCP response models, and writing a frontend integration guide',
-          'Built the admin MCP management API and admin console screens — connecting to each MCP server to check reachability and list its tools, and pinning disconnected servers to the top of the list so admins see them first',
-          'Switched MCP exposure from per-user subscriptions to an audience setting — one column decides whether an in-house MCP server is shown to internal users, external users, or both, with chat auto-attach (chat_enabled) kept separate, which removed the per-user subscription table and turned the market into a place where external users read descriptions and tools and request access',
-          'Reviewed seven backend PRs from client developers for impact on core code and set the merge order by dependency — aligned a new research-support plugin with the shared MCP connection and tool-argument validation structure and renumbered its migration before merging, and consolidated overlapping business-document search PRs into one after comparison',
-          'Added a refresh-token path for evaluation-only accounts and made the evaluation client refresh on 401, sending users to login only when refresh fails, so long evaluation runs no longer break on token expiry — keeping issuance (server) and usage (client) changes in separate work items',
-          'Split Playwright E2E into always-on baseline checks and per-release-note checks, applied them to three staging sites with per-site sessions running in parallel, and caught a missing ship-type entry in the ship-type list API during release verification',
-          'Migrated the v1 AI Playground to v2 by reusing the existing domain plugins (GHG, HR, GA) instead of a dedicated playground plugin — domain separation rides on the plugin category, and new PSC and E-Ship retriever plugins were added to the v2 spec, with an API spec so the frontend calls each plugin from its own per-menu chat window',
-          'Switched agent department permissions from department-name string matching to department IDs — added an ID column alongside the existing name column so the migration can safely run before the code deploy, and rejected abolished departments at save time',
-          'Built MCP server health monitoring — background periodic checks stored in a history table, with a per-server 12-hour summary and history view in the admin console laid out as a table rather than cards to scale with more servers',
+          'Built a multi-agent chatbot that answers from in-house documents, across backend and frontend',
+          'Built an admin console for registering and managing agents and MCP servers',
+          'Implemented sign-in for employees and external members, with access control by department',
         ],
       },
       {
@@ -205,11 +162,9 @@ const careers: CareerEntry[] = [
         summary: 'A custom RAG-based chatbot built in-house for Korean Register',
         tech: ['TypeScript', 'React', 'Angular', 'TanStack Query', 'MSW', 'Azure'],
         highlights: [
-          'Full migration from Angular to React',
-          'SSE streaming parsing and connection optimization',
-          'Restructured a document tree of 50,000+ internal files',
-          'Optimized resources by reworking TanStack Query and logic; rebuilt the auth flow',
-          'Lighthouse-based performance tuning and Azure Pipeline CI/CD',
+          'Fully migrated the app from Angular to React and rebuilt the data-fetching and auth logic',
+          'Optimized SSE streaming and restructured a document tree of 50,000+ internal files',
+          'Tuned performance with Lighthouse and set up CI/CD on Azure Pipelines',
         ],
       },
       {
@@ -528,11 +483,12 @@ const ui: Ui = {
   metaDescription:
     'Portfolio of Sangyeon Lee — a developer who builds the whole product from frontend to backend and AI. React · TypeScript · C# · FastAPI · Azure OpenAI · OCR.',
   hero: {
-    primaryCta: 'View projects',
+    primaryCta: 'View selected work',
     secondaryCta: 'Get in touch',
     photoAlt: 'Portrait of Sangyeon Lee',
   },
   sections: {
+    cases: { eyebrow: 'Highlights', title: 'Selected Work' },
     career: { eyebrow: 'Career', title: 'Career' },
     projects: {
       eyebrow: 'Projects',
@@ -552,6 +508,7 @@ const ui: Ui = {
       description: 'Feel free to reach out anytime if you’d like to talk.',
     },
   },
+  cases: { problem: 'Problem', solution: 'Solution', learned: 'What I learned' },
   career: {
     current: 'Current',
     reflection: 'Reflection',
@@ -578,6 +535,7 @@ const ui: Ui = {
 export const enContent: Content = {
   profile,
   navItems,
+  cases: enCases,
   careers,
   educations,
   skillGroups,

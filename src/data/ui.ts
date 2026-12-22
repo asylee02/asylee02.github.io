@@ -6,11 +6,12 @@ export const ui: Ui = {
   metaDescription:
     '프론트엔드에서 시작해 백엔드와 AI까지, 서비스 전체를 만드는 개발자 이상연의 포트폴리오. React · TypeScript · C# · FastAPI · Azure OpenAI · OCR.',
   hero: {
-    primaryCta: '프로젝트 보기',
+    primaryCta: '대표 작업 보기',
     secondaryCta: '연락하기',
     photoAlt: '이상연 프로필 사진',
   },
   sections: {
+    cases: { eyebrow: 'Selected Work', title: '대표 작업' },
     career: { eyebrow: 'Career', title: '경력' },
     projects: {
       eyebrow: 'Projects',
@@ -30,6 +31,7 @@ export const ui: Ui = {
       description: '함께 이야기 나누고 싶으시다면 언제든 연락 주세요.',
     },
   },
+  cases: { problem: '문제', solution: '해결', learned: '얻은 것' },
   career: {
     current: '재직중',
     reflection: '느낀점',
