@@ -3,69 +3,68 @@ import type { CaseStudy } from '@/types';
 /** src/data/cases.ts 의 영어판. id 와 순서를 맞춘다(cases.test.ts 가 검사). */
 export const enCases: CaseStudy[] = [
   {
-    id: 'evidence-store',
-    title: 'Evidence Store for Multi-Agent Chat',
-    context: 'Korean Register Navia · Python, OpenAI Agents SDK, PostgreSQL',
+    id: 'mcp-upgrade',
+    title: 'MCP Integration and Version Upgrade',
+    context: 'Korean Register Navia · Built by me · Python, MCP, OpenAI Agents SDK, React',
     built:
-      'I built an evidence store that lets multiple AI agents share the documents they find and reuse them in later questions.',
+      'I connected external tool servers (MCP) to the chatbot and built the admin screens and health monitoring for them.',
     problem:
-      'Long list requests, such as 60 board posts, produced answers that were cut off or never appeared. Sub-agents copied their evidence out at length, hit the output limit, and the data was truncated.',
+      'After I finished the work on MCP 1.x, we had to move to 2.x, which also meant upgrading the Agents SDK behind every AI feature. Things unrelated to MCP broke. The AI no longer learned why a tool call failed, and conflicting certificate packages stopped MCP connections.',
     solution:
-      'I kept the original evidence in the store and had agents exchange only reference numbers. Evidence is also saved to the database, so a follow-up like “show me more” does not search for the same documents again.',
+      'I paused the migration and moved the upgrade to its own branch. I reviewed every change in behavior and built a shared layer that gives the AI the reason for a failed tool call. I then fixed the answer-filter errors and the certificate conflict before moving MCP over.',
     learned:
-      'I first added item limits and code to repair truncated data. Once the hand-off itself changed, the repair code was no longer needed. I learned to look at the structure before patching symptoms.',
+      'Mixing an upgrade with feature work hides what caused a break. I learned to upgrade first, fix what breaks, and only then migrate.',
   },
   {
-    id: 'stream-stop',
-    title: 'Stopping an AI Answer',
-    context: 'Korean Register Navia · FastAPI, Node.js, React, SSE',
+    id: 'rag-search',
+    title: 'RAG Search Optimization',
+    context: 'Korean Register KR-CON · Team project, IMO search · Python, Azure AI Search',
     built:
-      'I built a stop feature that ends AI generation on the server when the user stops an answer, and saves the stopped answer with its own status.',
+      'Our team cut the average answer time from 97.6 to 41.1 seconds. When search was later consolidated on Azure AI Search, I took on search for IMO documents.',
     problem:
-      'After release, the server kept generating even when users pressed stop. A proxy in between was waiting for a close event that had already fired, so the server never learned that the connection was gone.',
+      'I analyzed 174 IMO documents and wrote custom splitting rules, but they would have to be maintained apart from the shared pipeline. The step that turns documents into vectors was also blocked by 401 and 403 errors.',
     solution:
-      'I tested the browser, proxy, and server hops separately to find the cause, then made the proxy detect when the response connection closes. The server now cancels generation on disconnect and saves the answer as stopped.',
+      'I found the cause of the errors by testing one thing at a time on temporary indexes. I dropped my own rules, rebuilt the index on the shared pipeline, and checked all 38,317 documents first to estimate size and cost.',
     learned:
-      'A cancel API I built along the way did not suit production, where four servers do not share memory. I learned not to keep state that several servers need in the memory of one.',
-  },
-  {
-    id: 'mcp-management',
-    title: 'MCP Connection Management',
-    context: 'Korean Register Navia · Python, MCP, PostgreSQL, React',
-    built:
-      'I built the feature, from backend to admin screens, that registers and checks external tool servers (MCP) and connects them to the chatbot.',
-    problem:
-      'The first design fit only the first service we connected. It had dedicated branches and prompt rules, so every new MCP server would have needed code changes.',
-    solution:
-      'I moved connection settings to the database, made the authentication method replaceable, and removed code written for one specific service. A server that fails to connect is left out of that answer only, so the chat continues.',
-    learned:
-      'I learned that an extensible structure comes less from adding features than from removing exceptions made for a single service.',
+      'I learned to let go of code I had worked hard on when it would be difficult to maintain.',
   },
   {
     id: 'sso',
     title: 'Sign-in for Employees and External Members',
-    context: 'Korean Register Navia · FastAPI, React, Microsoft Entra ID, JWT',
+    context: 'Korean Register Navia · Built by me · FastAPI, React, Microsoft Entra ID, JWT',
     built:
-      'I built Microsoft sign-in for employees and a linked sign-in that brings external members straight in from a customer portal.',
+      'I built sign-in with company Microsoft accounts for employees, and direct sign-in from a customer portal for external members.',
     problem:
-      'An employee-only service and a service with external members shared one sign-in path, and exceptions kept growing. Tokens handed over by the portal also had to be unusable twice and kept out of the address bar.',
+      'Requirements changed several times. I had to bring back a sign-in method we had removed and split one we had merged. Signing out of Microsoft also left users signed in to our service.',
     solution:
-      'I fixed one sign-in method per service. The server verifies each portal token and accepts it only once, and the browser receives a one-time code instead of the token.',
+      'I fixed one sign-in method per service. For employees, each token refresh checks the Microsoft session again, so access ends within 30 minutes of signing out. For external members, the server verifies the portal token and passes on a one-time code instead.',
     learned:
-      'I learned that when services have different users, separate sign-in paths take less code and make the access policy clearer than a single merged one.',
+      'I learned that sign-in design is not only about letting people in, but also about ending access on time when they leave.',
   },
   {
-    id: 'document-analyzer',
-    title: 'Choosing the Right OCR per Document',
-    context: 'Document Analyzer · Python, FastAPI, Azure Document Intelligence, Chandra OCR',
-    detailSlug: 'document-analyzer',
+    id: 'embedded-chat',
+    title: 'Putting AI Chat Inside Other Services',
+    context: 'Teams app built by me · Website chat prototype · React, Teams SDK, postMessage',
     built:
-      'I built a pipeline that identifies the type of a PDF, sends it to the best-suited OCR model, and converts it into a structured document.',
+      'I released our web service as a Teams app and built a prototype chat widget that a website can add with one line of script.',
     problem:
-      'Plain documents, scans, and Korean handwriting arrived mixed together, and an OCR model that was strong on one type broke down on another.',
+      'Sign-in that worked on the web was blocked inside Teams, and without developer tools I could not see why. On websites, browser security kept the embedded chat from reading anything on the page around it.',
     solution:
-      'I classified documents by scan, Korean text, and handwriting to choose the model. For Korean handwriting, where existing models fell short, I trained Chandra OCR to improve recognition.',
+      'For Teams, I first built an on-screen debug console, then switched to the sign-in Teams already holds. For websites, the chat asks the host page to run each action and exchanges requests and replies as messages, so the AI can read what the user is viewing.',
     learned:
-      'I learned that splitting the problem by type and improving only the weak part works better than searching for one model that fits every document.',
+      'I learned to build a way to see the cause first, and that accepting a constraint makes it clear which side should do what.',
+  },
+  {
+    id: 'ai-quality',
+    title: 'Quality Checks for an AI Service',
+    context: 'Korean Register Navia · Team project, E2E expansion · Playwright, Evaluation Studio',
+    built:
+      'Our team checks screens with E2E tests and answer quality with Evaluation Studio. I was responsible for expanding the E2E tests.',
+    problem:
+      'When a test failed, it was hard to tell whether the product or the test was wrong. Some failed because the new version was not deployed yet, others because they clicked before the screen was ready.',
+    solution:
+      'I traced each failure to the deployment, the test, or the product, and found a real defect: missing ship types. I split the tests into core and per-release checks across three sites, and fixed evaluations that stopped when a token expired.',
+    learned:
+      'I learned that having failures you can trust matters more than having many tests.',
   },
 ];

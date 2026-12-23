@@ -508,7 +508,7 @@ const ui: Ui = {
       description: 'Feel free to reach out anytime if you’d like to talk.',
     },
   },
-  cases: { problem: 'Problem', solution: 'Solution', learned: 'What I learned' },
+  cases: { problem: 'The hard part', solution: 'Solution', learned: 'What I learned' },
   career: {
     current: 'Current',
     reflection: 'Reflection',

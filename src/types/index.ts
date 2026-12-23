@@ -29,7 +29,7 @@ export interface CareerEntry {
   reflection?: string;
 }
 
-/** 대표 작업 한 건. 개발한 것 → 문제 → 해결 → 얻은 것 순서로 보여준다. */
+/** 대표 작업 한 건. 개발한 것 → 힘들었던 점 → 해결 → 얻은 것 순서로 보여준다. */
 export interface CaseStudy {
   id: string;
   title: string;

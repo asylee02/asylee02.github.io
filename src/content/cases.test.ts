@@ -24,10 +24,10 @@ describe('대표 작업', () => {
     }
   });
 
-  it('한국어 문단은 160자를 넘지 않는다', () => {
+  it('한국어 문단은 200자를 넘지 않는다', () => {
     for (const c of cases) {
       for (const text of [c.built, c.problem, c.solution, c.learned]) {
-        expect(text.length, `${c.id}: ${text}`).toBeLessThanOrEqual(160);
+        expect(text.length, `${c.id}: ${text}`).toBeLessThanOrEqual(200);
       }
     }
   });

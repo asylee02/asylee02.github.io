@@ -31,7 +31,7 @@ export const ui: Ui = {
       description: '함께 이야기 나누고 싶으시다면 언제든 연락 주세요.',
     },
   },
-  cases: { problem: '문제', solution: '해결', learned: '얻은 것' },
+  cases: { problem: '힘들었던 점', solution: '해결', learned: '얻은 것' },
   career: {
     current: '재직중',
     reflection: '느낀점',
