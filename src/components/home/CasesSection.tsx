@@ -17,23 +17,38 @@ const CasesSection = () => {
       title={ui.sections.cases.title}
       variant="canvas"
     >
-      <div>
+      <div className="space-y-5">
         {cases.map((c) => (
-          <Reveal key={c.id} className="border-t border-hairline py-14 first:border-t-0 first:pt-0 last:pb-0 sm:py-20">
-            <article>
-              <h3 className="text-[28px] leading-tight break-keep sm:text-[40px]">{c.title}</h3>
-              <p className="mt-3 text-[15px] text-muted">{c.context}</p>
-              <p className="mt-6 max-w-3xl text-[19px] leading-relaxed font-medium break-keep sm:text-[23px]">
-                {c.built}
-              </p>
+          <Reveal key={c.id}>
+            <article className="rounded-2xl border border-hairline p-5 sm:p-7">
+              <div className="gap-8 lg:flex lg:items-start lg:justify-between">
+                <div className="lg:max-w-xl">
+                  <h3 className="text-[20px] leading-snug break-keep sm:text-[22px]">{c.title}</h3>
+                  <p className="mt-1 text-[13px] text-muted">{c.context}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed font-medium break-keep">
+                    {c.built}
+                  </p>
+                </div>
 
-              <dl className="mt-10 space-y-8">
+                <dl className="mt-5 grid grid-cols-3 gap-3 sm:gap-6 lg:mt-0 lg:w-[460px] lg:shrink-0">
+                  {c.metrics.map((m) => (
+                    <div key={m.label} className="flex flex-col-reverse justify-end">
+                      <dt className="mt-1 text-[12px] leading-snug break-keep text-muted">
+                        {m.label}
+                      </dt>
+                      <dd className="m-0 text-[15px] leading-tight font-semibold tracking-tight break-keep text-accent tabular-nums sm:text-[19px]">
+                        {m.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+
+              <dl className="mt-5 grid gap-4 border-t border-hairline pt-5 lg:grid-cols-[1fr_1fr_0.55fr] lg:gap-8">
                 {(['problem', 'solution', 'learned'] as const).map((key) => (
-                  <div key={key} className="grid gap-2 md:grid-cols-[140px_1fr] md:gap-8">
-                    <dt className="text-[17px] leading-relaxed font-semibold text-accent sm:text-[18px]">
-                      {labels[key]}
-                    </dt>
-                    <dd className="m-0 max-w-3xl text-[17px] leading-relaxed break-keep text-ink/80 sm:text-[18px]">
+                  <div key={key}>
+                    <dt className="text-[13px] font-semibold">{labels[key]}</dt>
+                    <dd className="m-0 mt-1 text-[14px] leading-relaxed break-keep text-ink/80">
                       {c[key]}
                     </dd>
                   </div>
@@ -43,7 +58,7 @@ const CasesSection = () => {
               {c.detailSlug && (
                 <Link
                   to={localePath(lang, `/projects/${c.detailSlug}`)}
-                  className="mt-8 inline-block text-[16px] font-medium text-accent hover:underline"
+                  className="mt-4 inline-block text-[14px] font-medium text-accent hover:underline"
                 >
                   {ui.career.viewDetails}
                 </Link>

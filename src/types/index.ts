@@ -35,6 +35,8 @@ export interface CaseStudy {
   title: string;
   /** 소속 프로젝트와 주요 기술 */
   context: string;
+  /** 기록이나 코드로 확인한 수치 3개 */
+  metrics: { value: string; label: string }[];
   built: string;
   problem: string;
   solution: string;

@@ -6,65 +6,85 @@ export const enCases: CaseStudy[] = [
     id: 'mcp-upgrade',
     title: 'MCP Integration and Version Upgrade',
     context: 'Korean Register Navia · Built by me · Python, MCP, OpenAI Agents SDK, React',
+    metrics: [
+      { value: '1.26 → 2.3', label: 'MCP SDK version' },
+      { value: '37 files', label: 'changed for the upgrade' },
+      { value: '14', label: 'chatbot features using MCP' },
+    ],
     built:
-      'I connected external tool servers (MCP) to the chatbot and built the admin screens and health monitoring for them.',
+      'I built a way to register external tool servers (MCP) and connect them to the chatbot without code changes, with an admin screen that checks their health every minute.',
     problem:
-      'After I finished the work on MCP 1.x, we had to move to 2.x, which also meant upgrading the Agents SDK behind every AI feature. Things unrelated to MCP broke. The AI no longer learned why a tool call failed, and conflicting certificate packages stopped MCP connections.',
+      'Using MCP 2.x meant moving the Agents SDK behind every AI feature from 0.18 to 0.20, and 10 packages changed with it. The AI was no longer told why a tool call failed, so it could repeat the same call, and a certificate package conflict broke MCP connections on development PCs.',
     solution:
-      'I paused the migration and moved the upgrade to its own branch. I reviewed every change in behavior and built a shared layer that gives the AI the reason for a failed tool call. I then fixed the answer-filter errors and the certificate conflict before moving MCP over.',
-    learned:
-      'Mixing an upgrade with feature work hides what caused a break. I learned to upgrade first, fix what breaks, and only then migrate.',
+      'I split the upgrade into its own branch and fixed 37 files there first. A shared layer now validates input before the SDK does and tells the AI what was wrong. After replacing the conflicting package I moved MCP over, which took changes to only 9 files.',
+    learned: 'Separating an upgrade from a migration makes it quick to narrow down what broke.',
   },
   {
     id: 'rag-search',
     title: 'RAG Search Optimization',
     context: 'Korean Register KR-CON · Team project, IMO search · Python, Azure AI Search',
+    metrics: [
+      { value: '97.6 → 41.1 s', label: 'average answer time (team, 10 questions)' },
+      { value: '38,317', label: 'IMO documents checked before indexing' },
+      { value: '616,762', label: 'pages measured' },
+    ],
     built:
-      'Our team cut the average answer time from 97.6 to 41.1 seconds. When search was later consolidated on Azure AI Search, I took on search for IMO documents.',
+      'Our team cut AI calls from 157 to 79 and answer time by 58%. I then redesigned search for IMO documents.',
     problem:
-      'I analyzed 174 IMO documents and wrote custom splitting rules, but they would have to be maintained apart from the shared pipeline. The step that turns documents into vectors was also blocked by 401 and 403 errors.',
+      'The old IMO index stored each document as a single row, so semantic search was impossible, and documents after 2025 were missing. I wrote custom splitting rules from 174 documents, but they had to be maintained separately, and vectorizing was blocked by 401 and 403 errors.',
     solution:
-      'I found the cause of the errors by testing one thing at a time on temporary indexes. I dropped my own rules, rebuilt the index on the shared pipeline, and checked all 38,317 documents first to estimate size and cost.',
-    learned:
-      'I learned to let go of code I had worked hard on when it would be difficult to maintain.',
+      'Testing settings on two temporary indexes showed that the endpoint and key did not match. I replaced my rules with the shared pipeline. Checking everything first showed that 3% of documents held 35% of the pages, and I added a path that reprocesses only the roughly 200 that failed.',
+    learned: 'Before running an expensive job, measure its full size.',
   },
   {
     id: 'sso',
     title: 'Sign-in for Employees and External Members',
     context: 'Korean Register Navia · Built by me · FastAPI, React, Microsoft Entra ID, JWT',
+    metrics: [
+      { value: '720 → 30 min', label: 'access token lifetime' },
+      { value: '60 s, once', label: 'sign-in code validity' },
+      { value: '2', label: 'ways to link external members' },
+    ],
     built:
-      'I built sign-in with company Microsoft accounts for employees, and direct sign-in from a customer portal for external members.',
+      'Employees sign in with their company Microsoft account, and external members come in from a customer portal without signing in again.',
     problem:
-      'Requirements changed several times. I had to bring back a sign-in method we had removed and split one we had merged. Signing out of Microsoft also left users signed in to our service.',
+      'Access tokens lasted 720 minutes (12 hours), so users could stay signed in to our service after signing out of Microsoft. Accounts missing from HR data were created automatically, and changing requirements meant splitting a sign-in we had already merged.',
     solution:
-      'I fixed one sign-in method per service. For employees, each token refresh checks the Microsoft session again, so access ends within 30 minutes of signing out. For external members, the server verifies the portal token and passes on a one-time code instead.',
-    learned:
-      'I learned that sign-in design is not only about letting people in, but also about ending access on time when they leave.',
+      'I cut the token lifetime to 30 minutes and recheck the Microsoft session at every refresh. Accounts not in HR data are rejected. For external members, the server verifies the portal token and replaces it with a code that works once within 60 seconds.',
+    learned: 'Sign-in design is driven less by how people enter than by when their access ends.',
   },
   {
     id: 'embedded-chat',
     title: 'Putting AI Chat Inside Other Services',
     context: 'Teams app built by me · Website chat prototype · React, Teams SDK, postMessage',
+    metrics: [
+      { value: '20 s → removed', label: 'wait before auto sign-in failed' },
+      { value: '1 line', label: 'of code to install the widget' },
+      { value: '3 types', label: 'of messages with the host page' },
+    ],
     built:
       'I released our web service as a Teams app and built a prototype chat widget that a website can add with one line of script.',
     problem:
-      'Sign-in that worked on the web was blocked inside Teams, and without developer tools I could not see why. On websites, browser security kept the embedded chat from reading anything on the page around it.',
+      'Teams blocked the Microsoft sign-in window, and without developer tools I could not see why. Automatic sign-in on the web waited 20 seconds and then failed. The website chat runs in an iframe from another address, so it could not read the page around it.',
     solution:
-      'For Teams, I first built an on-screen debug console, then switched to the sign-in Teams already holds. For websites, the chat asks the host page to run each action and exchanges requests and replies as messages, so the AI can read what the user is viewing.',
-    learned:
-      'I learned to build a way to see the cause first, and that accepting a constraint makes it clear which side should do what.',
+      'I built an on-screen debug console and used the sign-in Teams already holds, and I removed the 20-second method. The widget needs only three message types (connect, run an action, page changed) to pass the page text (up to 4,000 characters) and any selected text to the AI.',
+    learned: 'Where you cannot see the cause, build a way to see it before trying to fix it.',
   },
   {
     id: 'ai-quality',
     title: 'Quality Checks for an AI Service',
     context: 'Korean Register Navia · Team project, E2E expansion · Playwright, Evaluation Studio',
+    metrics: [
+      { value: '71 / 75', label: 'staging E2E tests passed' },
+      { value: '3 sites', label: 'checked at the same time' },
+      { value: '23 → 15 min', label: 'run time after going parallel' },
+    ],
     built:
-      'Our team checks screens with E2E tests and answer quality with Evaluation Studio. I was responsible for expanding the E2E tests.',
+      'We check screens with E2E tests and answers with Evaluation Studio, which our team built. I extended the E2E tests to three sites and to release checks.',
     problem:
-      'When a test failed, it was hard to tell whether the product or the test was wrong. Some failed because the new version was not deployed yet, others because they clicked before the screen was ready.',
+      'AI answers differ every time, so comparing text does not work. E2E failures also had mixed causes: testing a version not yet deployed, clicking 0.4 seconds before a list appeared, or waiting five minutes for an element that did not exist.',
     solution:
-      'I traced each failure to the deployment, the test, or the product, and found a real defect: missing ship types. I split the tests into core and per-release checks across three sites, and fixed evaluations that stopped when a token expired.',
-    learned:
-      'I learned that having failures you can trust matters more than having many tests.',
+      'I traced each failure to the deployment, the test, or the product. Of 75 tests, 4 failed: 3 were the same defect on all three sites, two missing ship types, and 1 was a test problem. I also fixed evaluations that stopped when a token expired by renewing it automatically.',
+    learned: 'What matters more than the number of tests is how fast you can tell why one failed.',
   },
 ];

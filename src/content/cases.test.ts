@@ -24,6 +24,13 @@ describe('대표 작업', () => {
     }
   });
 
+  it('사례마다 수치를 3개 싣는다', () => {
+    for (const c of [...cases, ...en.cases]) {
+      expect(c.metrics, c.id).toHaveLength(3);
+      for (const m of c.metrics) expect(m.value, c.id).toMatch(/\d/);
+    }
+  });
+
   it('한국어 문단은 200자를 넘지 않는다', () => {
     for (const c of cases) {
       for (const text of [c.built, c.problem, c.solution, c.learned]) {
